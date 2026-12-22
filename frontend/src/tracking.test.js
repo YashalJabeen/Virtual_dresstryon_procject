@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { getGarmentPosition, getSwipeDirection, isOpenPalm } from "./tracking.js";
+import { getGarmentPosition, isClosedFist, isOpenPalm } from "./tracking.js";
 
 test("positions a garment between visible shoulders and hips in a mirrored camera frame", () => {
   const landmarks = Array.from({ length: 25 }, () => ({ x: 0.5, y: 0.5, visibility: 1 }));
@@ -57,8 +57,26 @@ test("recognizes an open palm from extended fingers", () => {
   assert.equal(isOpenPalm(hand), false);
 });
 
-test("maps mirrored swipe direction and ignores short hand movements", () => {
-  assert.equal(getSwipeDirection(0.7, 0.4), "next");
-  assert.equal(getSwipeDirection(0.3, 0.6), "previous");
-  assert.equal(getSwipeDirection(0.5, 0.35), null);
+test("recognizes an open palm when the fingers point sideways", () => {
+  const hand = Array.from({ length: 21 }, () => ({ x: 0.5, y: 0.5 }));
+  hand[9] = { x: 0.7, y: 0.5 };
+  for (const joint of [6, 10, 14, 18]) hand[joint] = { x: 0.74, y: 0.5 };
+  for (const tip of [8, 12, 16]) hand[tip] = { x: 0.84, y: 0.5 };
+  hand[20] = { x: 0.7, y: 0.5 };
+
+  assert.equal(isOpenPalm(hand), true);
+  hand[8] = { x: 0.7, y: 0.5 };
+  hand[12] = { x: 0.7, y: 0.5 };
+  assert.equal(isOpenPalm(hand), false);
+});
+
+test("recognizes a fist when the fingers curl sideways", () => {
+  const hand = Array.from({ length: 21 }, () => ({ x: 0.5, y: 0.5 }));
+  hand[9] = { x: 0.7, y: 0.5 };
+  for (const joint of [6, 10, 14, 18]) hand[joint] = { x: 0.74, y: 0.5 };
+  for (const tip of [8, 12, 16, 20]) hand[tip] = { x: 0.7, y: 0.5 };
+
+  assert.equal(isClosedFist(hand), true);
+  for (const tip of [8, 12, 16]) hand[tip] = { x: 0.84, y: 0.5 };
+  assert.equal(isClosedFist(hand), false);
 });

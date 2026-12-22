@@ -1,10 +1,11 @@
 import { useEffect, useRef, useState } from "react";
 import { FilesetResolver, HandLandmarker, PoseLandmarker } from "@mediapipe/tasks-vision";
-import { getGarmentPosition, getSwipeDirection, isOpenPalm } from "./tracking.js";
+import { getGarmentPosition, isClosedFist, isOpenPalm } from "./tracking.js";
 
 const MEDIAPIPE_WASM = "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@1.5.0/wasm";
 const POSE_MODEL = "https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task";
 const HAND_MODEL = "https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task";
+const GESTURE_STABILITY_MS = 300;
 
 function Icon({ name, size = 20 }) {
   const paths = {
@@ -40,9 +41,8 @@ export default function App() {
   const video = useRef(null);
   const stream = useRef(null);
   const dressesRef = useRef(dresses);
-  const gestureSample = useRef({ x: null, startedAt: 0, lastFired: 0 });
+  const gestureState = useRef({ candidate: null, startedAt: 0, active: null });
   const gestureTimer = useRef(null);
-  dressesRef.current = dresses;
 
   useEffect(() => {
     let active = true;
@@ -70,6 +70,7 @@ export default function App() {
     let lastDetection = 0;
     let lastOverlay = "";
     const videoElement = video.current;
+    gestureState.current = { candidate: null, startedAt: 0, active: null };
     videoElement.srcObject = stream.current;
     setTrackingStatus("loading");
 
@@ -118,23 +119,19 @@ export default function App() {
 
               const handResult = handLandmarker.detectForVideo(videoElement, timestamp);
               const hand = handResult.landmarks?.[0];
-              if (hand && isOpenPalm(hand)) {
-                const sample = gestureSample.current;
-                if (timestamp - sample.lastFired < 1000) {
-                  sample.x = null;
-                } else if (sample.x === null || timestamp - sample.startedAt > 800) {
-                  sample.x = hand[0].x;
-                  sample.startedAt = timestamp;
-                } else {
-                  const swipe = getSwipeDirection(sample.x, hand[0].x);
-                  if (swipe) {
-                    sample.x = null;
-                    sample.lastFired = timestamp;
-                    selectByGesture(swipe === "next" ? 1 : -1);
-                  }
-                }
-              } else {
-                gestureSample.current.x = null;
+              const gesture = hand
+                ? isClosedFist(hand) ? "fist" : isOpenPalm(hand) ? "open" : null
+                : null;
+              const state = gestureState.current;
+              if (gesture !== state.candidate) {
+                state.candidate = gesture;
+                state.startedAt = timestamp;
+              }
+              if (gesture === null) {
+                if (timestamp - state.startedAt >= GESTURE_STABILITY_MS) state.active = null;
+              } else if (timestamp - state.startedAt >= GESTURE_STABILITY_MS && gesture !== state.active) {
+                state.active = gesture;
+                selectByGesture(gesture === "fist" ? 1 : -1);
               }
             } catch {
               if (!disposed) {
@@ -170,6 +167,7 @@ export default function App() {
 
   const categories = ["All pieces", ...new Set(dresses.map((dress) => dress.category))];
   const shown = filter === "All pieces" ? dresses : dresses.filter((dress) => dress.category === filter);
+  dressesRef.current = shown;
 
   function selectByGesture(direction) {
     const collection = dressesRef.current;
@@ -180,7 +178,7 @@ export default function App() {
       return collection[(baseIndex + direction + collection.length) % collection.length];
     });
     setResult(null);
-    setGestureMessage(direction > 0 ? "Swipe right · next look" : "Swipe left · previous look");
+    setGestureMessage(direction > 0 ? "Closed fist · next look" : "Open palm · previous look");
     if (gestureTimer.current) window.clearTimeout(gestureTimer.current);
     gestureTimer.current = window.setTimeout(() => setGestureMessage(""), 1500);
   }
@@ -326,7 +324,7 @@ export default function App() {
                     <>
                       <video ref={video} className="camera-feed" autoPlay playsInline muted />
                       {selected && overlayStyle && <img className="garment-overlay" style={overlayStyle} src={selected.image} alt="" />}
-                      <span className="stage-hint">{gestureMessage || (trackingStatus === "loading" ? "Loading body and hand tracking…" : trackingStatus === "error" ? "Tracking unavailable. Check your internet connection and restart the camera." : trackingStatus === "tracking" ? "Body tracked · hold an open hand and swipe to change looks" : "Step back until your shoulders and hips are visible")}</span>
+                      <span className="stage-hint">{gestureMessage || (trackingStatus === "loading" ? "Loading body and hand tracking…" : trackingStatus === "error" ? "Tracking unavailable. Check your internet connection and restart the camera." : trackingStatus === "tracking" ? "Close your fist for the next look · open your palm for the previous look" : "Fist: next · open palm: previous · step back for overlay")}</span>
                     </>
                   ) : preview ? (
                     <div className="photo-preview">
@@ -365,7 +363,7 @@ export default function App() {
               <div className="how-strip" id="how-it-works">
                 <div className="how-heading"><span className="eyebrow">HOW IT WORKS</span><span>Three little steps.</span></div>
                 <div className="how-step"><span>01</span><div><strong>Step in</strong><small>Camera or photo</small></div></div>
-                <div className="how-step"><span>02</span><div><strong>Pick a look</strong><small>Swipe to switch</small></div></div>
+                <div className="how-step"><span>02</span><div><strong>Pick a look</strong><small>Fist: next · palm: previous</small></div></div>
                 <div className="how-step"><span>03</span><div><strong>Make it yours</strong><small>Capture & save</small></div></div>
               </div>
             </div>

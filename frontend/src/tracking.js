@@ -38,13 +38,39 @@ export function getGarmentPosition(landmarks, videoElement, stageElement) {
 }
 
 export function isOpenPalm(hand) {
-  const tips = [8, 12, 16, 20];
-  const joints = [6, 10, 14, 18];
-  return tips.filter((tip, index) => hand[tip].y < hand[joints[index]].y).length >= 3;
+  return getFingerExtensions(hand).filter((extension) => extension > 0.01).length >= 3;
 }
 
-export function getSwipeDirection(startX, currentX, threshold = 0.22) {
-  const distance = currentX - startX;
-  if (Math.abs(distance) < threshold) return null;
-  return distance < 0 ? "next" : "previous";
+export function isClosedFist(hand) {
+  return getFingerExtensions(hand).filter((extension) => extension <= 0.01).length >= 3;
+}
+
+function getFingerExtensions(hand) {
+  const wrist = hand?.[0];
+  const palm = hand?.[9];
+  if (!wrist || !palm) return [];
+
+  const palmX = palm.x - wrist.x;
+  const palmY = palm.y - wrist.y;
+  const palmLength = Math.hypot(palmX, palmY);
+  if (![wrist.x, wrist.y, palm.x, palm.y].every(Number.isFinite) || palmLength < 0.025) {
+    const tips = [8, 12, 16, 20];
+    const joints = [6, 10, 14, 18];
+    return tips.map((tip, index) => {
+      const tipY = hand[tip]?.y;
+      const jointY = hand[joints[index]]?.y;
+      if (!Number.isFinite(tipY) || !Number.isFinite(jointY)) return null;
+      return jointY - tipY;
+    }).filter((extension) => extension !== null);
+  }
+
+  const tips = [8, 12, 16, 20];
+  const joints = [6, 10, 14, 18];
+  return tips.map((tipIndex, index) => {
+    const tip = hand[tipIndex];
+    const joint = hand[joints[index]];
+    if (!tip || !joint || ![tip.x, tip.y, joint.x, joint.y].every(Number.isFinite)) return null;
+    const extension = ((tip.x - joint.x) * palmX + (tip.y - joint.y) * palmY) / palmLength;
+    return extension;
+  }).filter((extension) => extension !== null);
 }

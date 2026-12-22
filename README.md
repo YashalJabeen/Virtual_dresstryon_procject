@@ -1,6 +1,6 @@
 # Mode Mirror — Virtual Dress Try-On
 
-Mode Mirror is a React fitting-room interface backed by a FastAPI dress catalog and try-on API. The camera preview uses MediaPipe Pose and Hand Landmarker in the browser: pose landmarks position the selected garment, and an open-palm swipe changes the selected look. Camera frames stay in the browser; a captured or uploaded photo is sent to the backend only when you request a try-on.
+Mode Mirror is a React fitting-room interface backed by a FastAPI dress catalog and try-on API. The camera preview uses MediaPipe Pose and Hand Landmarker in the browser: pose landmarks position the selected garment, a closed fist selects the next look, and an open palm selects the previous look. Camera frames stay in the browser; a captured or uploaded photo is sent to the backend only when you request a try-on.
 
 ## Run on Windows
 
