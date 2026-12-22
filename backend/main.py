@@ -36,6 +36,11 @@ def dresses():
     return [{**d, "image": f"/static/dresses/{d['file']}"} for d in CATALOG]
 
 
+@app.get("/api/health")
+def health():
+    return {"status": "ok"}
+
+
 def overlay_tryon(person: Image.Image, dress_path: Path) -> Image.Image:
     """Demo mode: dress ko person ke upar center me paste karta hai (AI nahi)."""
     person = ImageOps.exif_transpose(person).convert("RGBA")
@@ -52,15 +57,16 @@ def overlay_tryon(person: Image.Image, dress_path: Path) -> Image.Image:
 def replicate_tryon(person_bytes: bytes, dress_path: Path, item: dict) -> bytes:
     import replicate
 
-    output = replicate.run(
-        os.environ["REPLICATE_MODEL"],
-        input={
-            "human_img": io.BytesIO(person_bytes),
-            "garm_img": open(dress_path, "rb"),
-            "garment_des": item["name"],
-            "category": item["kind"],
-        },
-    )
+    with dress_path.open("rb") as garment:
+        output = replicate.run(
+            os.environ["REPLICATE_MODEL"],
+            input={
+                "human_img": io.BytesIO(person_bytes),
+                "garm_img": garment,
+                "garment_des": item["name"],
+                "category": item["kind"],
+            },
+        )
     if hasattr(output, "read"):
         return output.read()
     import urllib.request

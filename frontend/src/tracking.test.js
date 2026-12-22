@@ -1,0 +1,64 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import { getGarmentPosition, getSwipeDirection, isOpenPalm } from "./tracking.js";
+
+test("positions a garment between visible shoulders and hips in a mirrored camera frame", () => {
+  const landmarks = Array.from({ length: 25 }, () => ({ x: 0.5, y: 0.5, visibility: 1 }));
+  landmarks[11] = { x: 0.6, y: 0.3, visibility: 1 };
+  landmarks[12] = { x: 0.4, y: 0.3, visibility: 1 };
+  landmarks[23] = { x: 0.58, y: 0.62, visibility: 1 };
+  landmarks[24] = { x: 0.42, y: 0.62, visibility: 1 };
+  const video = { videoWidth: 640, videoHeight: 480 };
+  const stage = { getBoundingClientRect: () => ({ width: 400, height: 400 }) };
+
+  const position = getGarmentPosition(landmarks, video, stage);
+
+  assert.ok(Math.abs(parseFloat(position.left) - 106.13) < 0.1);
+  assert.ok(Math.abs(parseFloat(position.top) - 86.21) < 0.1);
+  assert.ok(Math.abs(parseFloat(position.height) - 281.6) < 0.1);
+  assert.equal(position.transform, "rotate(0deg)");
+});
+
+test("keeps a tilted shoulder line aligned instead of flipping the garment", () => {
+  const landmarks = Array.from({ length: 25 }, () => ({ x: 0.5, y: 0.5, visibility: 1 }));
+  landmarks[11] = { x: 0.6, y: 0.32, visibility: 1 };
+  landmarks[12] = { x: 0.4, y: 0.28, visibility: 1 };
+  landmarks[23] = { x: 0.58, y: 0.62, visibility: 1 };
+  landmarks[24] = { x: 0.42, y: 0.62, visibility: 1 };
+  const video = { videoWidth: 640, videoHeight: 480 };
+  const stage = { getBoundingClientRect: () => ({ width: 400, height: 400 }) };
+
+  const position = getGarmentPosition(landmarks, video, stage);
+  const angle = parseFloat(position.transform.match(/-?\d+(?:\.\d+)?/)[0]);
+
+  assert.ok(angle < 0 && angle > -20);
+});
+
+test("does not position a garment when a shoulder or hip is not visible", () => {
+  const landmarks = Array.from({ length: 25 }, () => ({ x: 0.5, y: 0.5, visibility: 1 }));
+  landmarks[23].visibility = 0.1;
+
+  assert.equal(
+    getGarmentPosition(landmarks, { videoWidth: 640, videoHeight: 480 }, {
+      getBoundingClientRect: () => ({ width: 400, height: 400 }),
+    }),
+    null,
+  );
+});
+
+test("recognizes an open palm from extended fingers", () => {
+  const hand = Array.from({ length: 21 }, () => ({ y: 0.6 }));
+  for (const index of [8, 12, 16, 20]) hand[index].y = 0.2;
+  hand[20].y = 0.8;
+
+  assert.equal(isOpenPalm(hand), true);
+  hand[8].y = 0.8;
+  hand[12].y = 0.8;
+  assert.equal(isOpenPalm(hand), false);
+});
+
+test("maps mirrored swipe direction and ignores short hand movements", () => {
+  assert.equal(getSwipeDirection(0.7, 0.4), "next");
+  assert.equal(getSwipeDirection(0.3, 0.6), "previous");
+  assert.equal(getSwipeDirection(0.5, 0.35), null);
+});
