@@ -1,5 +1,8 @@
 .venv/
 backend/.venv/
+backend/.venv-training/
+backend/data/garment-mask-prototype/
+backend/models/
 backend/static/results/
 frontend/node_modules/
 frontend/dist/

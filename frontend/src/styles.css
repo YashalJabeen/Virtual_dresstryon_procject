@@ -109,6 +109,9 @@ h1, h2, h3, p { margin-top: 0; }
 .category-list::-webkit-scrollbar { display: none; }
 .category { flex: 0 0 auto; border: 0; padding: 0; color: #96968c; background: transparent; font-size: 10px; }
 .category.active { color: #384d3d; font-weight: 600; }
+.gender-list { display: flex; gap: 7px; padding-top: 15px; }
+.gender-filter { border: 1px solid #e3e3da; padding: 6px 12px; color: #85877f; background: transparent; font-size: 10px; }
+.gender-filter.active { border-color: #607765; color: #fff; background: #607765; }
 .dress-list { display: flex; flex-direction: column; }
 .dress-card { padding: 12px 0 13px; border-bottom: 1px solid var(--line); }
 .dress-select { display: flex; width: 100%; align-items: center; gap: 14px; border: 0; padding: 0; color: inherit; background: transparent; text-align: left; }

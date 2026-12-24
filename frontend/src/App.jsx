@@ -24,6 +24,7 @@ export default function App() {
   const [tab, setTab] = useState("studio");
   const [dresses, setDresses] = useState([]);
   const [filter, setFilter] = useState("All pieces");
+  const [genderFilter, setGenderFilter] = useState("All");
   const [file, setFile] = useState(null);
   const [preview, setPreview] = useState(null);
   const [selected, setSelected] = useState(null);
@@ -165,8 +166,13 @@ export default function App() {
     return () => URL.revokeObjectURL(preview);
   }, [preview]);
 
-  const categories = ["All pieces", ...new Set(dresses.map((dress) => dress.category))];
-  const shown = filter === "All pieces" ? dresses : dresses.filter((dress) => dress.category === filter);
+  const genderMatched = genderFilter === "All"
+    ? dresses
+    : dresses.filter((dress) => (dress.gender || "Women") === genderFilter);
+  const categories = ["All pieces", ...new Set(genderMatched.map((dress) => dress.category))];
+  const shown = filter === "All pieces"
+    ? genderMatched
+    : genderMatched.filter((dress) => dress.category === filter);
   dressesRef.current = shown;
 
   function selectByGesture(direction) {
@@ -371,7 +377,19 @@ export default function App() {
             <aside className="collection-panel">
               <div className="collection-heading">
                 <div><span className="eyebrow">THE EDIT</span><h2>Pieces to<br /><em>try on.</em></h2></div>
-                <span className="piece-count">{dresses.length.toString().padStart(2, "0")}<small> PIECES</small></span>
+                <span className="piece-count">{shown.length.toString().padStart(2, "0")}<small> PIECES</small></span>
+              </div>
+              <div className="gender-list" aria-label="Filter by collection">
+                {["All", "Women", "Men"].map((gender) => (
+                  <button
+                    key={gender}
+                    className={genderFilter === gender ? "gender-filter active" : "gender-filter"}
+                    aria-pressed={genderFilter === gender}
+                    onClick={() => setGenderFilter(gender)}
+                  >
+                    {gender}
+                  </button>
+                ))}
               </div>
               <div className="category-list" aria-label="Filter by category">
                 {categories.map((category) => <button key={category} className={filter === category ? "category active" : "category"} onClick={() => setFilter(category)}>{category}</button>)}
@@ -381,13 +399,14 @@ export default function App() {
                   <article key={dress.id} className={"dress-card" + (selected?.id === dress.id ? " selected" : "")}>
                     <button className="dress-select" onClick={() => { setSelected(dress); setError(""); setResult(null); }}>
                       <span className="dress-thumb"><img src={dress.image} alt="" loading="lazy" /></span>
-                      <span className="dress-info"><span className="dress-category">{dress.category}</span><strong>{dress.name}</strong><span className="dress-detail">{index === 0 ? "A little something special" : "A new favorite, perhaps"}</span></span>
+                      <span className="dress-info"><span className="dress-category">{dress.gender ? `${dress.gender} · ` : ""}{dress.category}</span><strong>{dress.name}</strong><span className="dress-detail">{index === 0 ? "A little something special" : "A new favorite, perhaps"}</span></span>
                       <span className="dress-arrow"><Icon name="arrow" size={16} /></span>
                     </button>
                     <button className="try-piece" onClick={() => generate(dress)} disabled={loading}>{loading && selected?.id === dress.id ? "Creating…" : "Try this piece"}</button>
                   </article>
                 ))}
                 {dresses.length === 0 && <div className="collection-empty"><Icon name="hanger" size={23} /><strong>Your edit is on its way.</strong><span>Start the backend to load the collection.</span></div>}
+                {dresses.length > 0 && shown.length === 0 && <div className="collection-empty"><Icon name="hanger" size={23} /><strong>No pieces in this filter.</strong><span>Choose another collection or category.</span></div>}
               </div>
               <div className="collection-foot"><Icon name="sparkle" size={17} /><span>Good style is all about how it makes you feel.</span></div>
             </aside>

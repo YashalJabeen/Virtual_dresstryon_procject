@@ -27,6 +27,34 @@ Mode Mirror is a React fitting-room interface backed by a FastAPI dress catalog 
 
 Without AI credentials, the API returns a simple demo garment overlay so the catalog and full request flow work locally. For AI-generated fitting results, set `REPLICATE_API_TOKEN` and `REPLICATE_MODEL` in `backend/.env`; see `backend/.env.example`. The Replicate model is a paid external service.
 
+## Local training prototype
+
+The provided ZIPs contain edge maps and corresponding clothing silhouettes, not the garment textures and paired try-on targets needed to train a realistic virtual try-on model. The local prototype learns **edge map → clothing silhouette mask** instead; it does not replace the try-on API or generate realistic try-on photos.
+
+Use Python 3.11 for the optional PyTorch environment:
+
+```powershell
+cd backend
+py -3.11 -m venv .venv-training
+.\.venv-training\Scripts\python -m pip install -r requirements-training.txt
+.\.venv-training\Scripts\python train_prototype.py --train-zip D:\Train.zip --test-zip D:\Test.zip
+```
+
+By default, training samples up to 2,048 paired images and evaluates on the full supplied test split. The model and IoU/Dice/pixel-accuracy report are saved under `backend/models/`; extracted images are kept under `backend/data/`. Both paths are ignored by Git.
+
+## Catalog for women and men
+
+Import a balanced subset of apparel product images from [Fashion Product Images (Small)](https://www.kaggle.com/datasets/paramaggarwal/fashion-product-images-small), which includes gender and product-category metadata. Its Kaggle page declares the dataset MIT-licensed. The importer records the source, author, and license in the catalog manifest:
+
+```powershell
+cd backend
+.\.venv\Scripts\python import_catalog.py --per-gender 47
+```
+
+This adds up to 47 men’s and 47 women’s product items alongside the six demo pieces (100 total). Product images are small catalog thumbnails; the source dataset is for the catalog and is separate from the training/test ZIPs. Use the collection filters to show all, women’s, or men’s pieces. The API rejects a generated manifest that would exceed 100 items.
+
+Run the importer before starting the backend, or restart the backend after importing so it reloads the generated catalog.
+
 ## Dress catalog
 
-Add transparent PNG garments under `backend/static/dresses/`, then add their metadata to `CATALOG` in `backend/main.py`. The API serves the catalog at `/api/dresses`; uploaded and captured try-on results are written under `backend/static/results/`.
+Add transparent PNG garments under `backend/static/dresses/`, then add their metadata to `BASE_CATALOG` in `backend/main.py`. The API serves the catalog at `/api/dresses`; uploaded and captured try-on results are written under `backend/static/results/`.
