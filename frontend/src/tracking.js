@@ -42,8 +42,7 @@ export function isOpenPalm(hand) {
   const thumbExtension = getThumbExtension(hand);
   return extensions.length === 4
     && (!Number.isFinite(hand?.[0]?.x) || thumbExtension > 0.1)
-    && extensions.filter((extension) => extension > 0.15).length >= 3
-    && extensions.filter((extension) => extension <= -0.05).length <= 1;
+    && extensions.every((extension) => extension > 0.15);
 }
 
 export function isClosedFist(hand) {
@@ -51,8 +50,7 @@ export function isClosedFist(hand) {
   const thumbExtension = getThumbExtension(hand);
   return extensions.length === 4
     && (!Number.isFinite(hand?.[0]?.x) || thumbExtension <= 0.05)
-    && extensions.filter((extension) => extension <= -0.05).length >= 3
-    && extensions.filter((extension) => extension > 0.15).length <= 1;
+    && extensions.every((extension) => extension <= -0.05);
 }
 
 export function classifyHandGesture(hand) {
@@ -62,13 +60,15 @@ export function classifyHandGesture(hand) {
 }
 
 export function getGarmentForGesture(collection, gesture, selectedId = null) {
-  const upperBody = collection.filter((garment) => garment.kind === "upper_body");
-  if (!upperBody.length) return null;
-  if (gesture === "open") return upperBody[0];
-  if (gesture !== "fist") return null;
+  if (!Array.isArray(collection) || !collection.length) return null;
+  const direction = gesture === "open" ? -1 : gesture === "fist" ? 1 : 0;
+  if (!direction) return null;
 
-  const selectedIndex = upperBody.findIndex((garment) => garment.id === selectedId);
-  return upperBody[(selectedIndex + 1) % upperBody.length];
+  const selectedIndex = collection.findIndex((garment) => garment.id === selectedId);
+  if (selectedIndex < 0) return collection[0];
+
+  const nextIndex = Math.max(0, Math.min(collection.length - 1, selectedIndex + direction));
+  return collection[nextIndex];
 }
 
 export function createGestureState() {
@@ -82,7 +82,14 @@ export function createGestureState() {
 }
 
 export function updateGestureState(state, gesture, timestamp) {
-  if (gesture === null) {
+  if (gesture === "lost") {
+    state.candidate = null;
+    state.candidateFrames = 0;
+    state.neutralSince = null;
+    return null;
+  }
+
+  if (gesture === null || gesture === "neutral") {
     state.candidate = null;
     state.candidateFrames = 0;
     if (state.active && state.neutralSince === null) state.neutralSince = timestamp;

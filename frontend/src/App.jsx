@@ -45,7 +45,6 @@ export default function App() {
   const stage = useRef(null);
   const video = useRef(null);
   const stream = useRef(null);
-  const gestureDressesRef = useRef(dresses);
   const visibleDressesRef = useRef(dresses);
   const selectedDressRef = useRef(null);
   const gestureState = useRef(createGestureState());
@@ -128,7 +127,7 @@ export default function App() {
               const hand = handResult.landmarks?.[0];
               const gesture = updateGestureState(
                 gestureState.current,
-                hand ? classifyHandGesture(hand) : null,
+                hand ? classifyHandGesture(hand) ?? "neutral" : "lost",
                 timestamp,
               );
               if (gesture) selectByGesture(gesture);
@@ -171,18 +170,16 @@ export default function App() {
   const shown = filter === "All pieces"
     ? genderMatched
     : genderMatched.filter((dress) => dress.category === filter);
-  gestureDressesRef.current = genderMatched;
   visibleDressesRef.current = shown;
   selectedDressRef.current = selected?.id ?? null;
 
   function selectByGesture(gesture) {
-    const target = getGarmentForGesture(gestureDressesRef.current, gesture, selectedDressRef.current);
-    if (!target) return;
-    if (!visibleDressesRef.current.some((dress) => dress.id === target.id)) setFilter("All pieces");
+    const target = getGarmentForGesture(visibleDressesRef.current, gesture, selectedDressRef.current);
+    if (!target || target.id === selectedDressRef.current) return;
     selectedDressRef.current = target.id;
-    setSelected((current) => current?.id === target.id ? current : target);
+    setSelected(target);
     setResult(null);
-    setGestureMessage(gesture === "open" ? "Open palm · first upper-body look" : "Closed fist · next upper-body look");
+    setGestureMessage(gesture === "open" ? "Open palm · previous garment" : "Closed fist · next garment");
     if (gestureTimer.current) window.clearTimeout(gestureTimer.current);
     gestureTimer.current = window.setTimeout(() => setGestureMessage(""), 1500);
   }
@@ -328,7 +325,7 @@ export default function App() {
                     <>
                       <video ref={video} className="camera-feed" autoPlay playsInline muted />
                       {selected && overlayStyle && <img className="garment-overlay" style={overlayStyle} src={selected.image} alt="" />}
-                      <span className="stage-hint">{gestureMessage || (trackingStatus === "loading" ? "Loading body and hand tracking…" : trackingStatus === "error" ? "Tracking unavailable. Check your internet connection and restart the camera." : "Open palm: first upper-body look · closed fist: next upper-body look")}</span>
+                      <span className="stage-hint">{gestureMessage || (trackingStatus === "loading" ? "Loading body and hand tracking…" : trackingStatus === "error" ? "Tracking unavailable. Check your internet connection and restart the camera." : "Open palm: previous garment · closed fist: next garment")}</span>
                     </>
                   ) : preview ? (
                     <div className="photo-preview">
@@ -367,7 +364,7 @@ export default function App() {
               <div className="how-strip" id="how-it-works">
                 <div className="how-heading"><span className="eyebrow">HOW IT WORKS</span><span>Three little steps.</span></div>
                 <div className="how-step"><span>01</span><div><strong>Step in</strong><small>Camera or photo</small></div></div>
-                <div className="how-step"><span>02</span><div><strong>Pick a look</strong><small>Open palm: first top · fist: next top</small></div></div>
+                <div className="how-step"><span>02</span><div><strong>Pick a look</strong><small>Open palm: one up · fist: one down</small></div></div>
                 <div className="how-step"><span>03</span><div><strong>Make it yours</strong><small>Capture & save</small></div></div>
               </div>
             </div>
