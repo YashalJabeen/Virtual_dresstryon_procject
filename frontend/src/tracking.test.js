@@ -115,14 +115,17 @@ test("rejects ambiguous or incomplete hand poses", () => {
   assert.equal(classifyHandGesture(hand), null);
 });
 
-test("maps open palms to upper garments and fists to lower garments", () => {
-  const upper = { id: "top", kind: "upper_body" };
-  const lower = { id: "pants", kind: "lower_body" };
-  const collection = [lower, upper];
+test("open palms select the first top and fists cycle through upper-body garments", () => {
+  const first = { id: "top-1", kind: "upper_body" };
+  const second = { id: "top-2", kind: "upper_body" };
+  const collection = [first, { id: "ignored", kind: "other" }, second];
 
-  assert.equal(getGarmentForGesture(collection, "open"), upper);
-  assert.equal(getGarmentForGesture(collection, "fist"), lower);
+  assert.equal(getGarmentForGesture(collection, "open"), first);
+  assert.equal(getGarmentForGesture(collection, "fist"), first);
+  assert.equal(getGarmentForGesture(collection, "fist", first.id), second);
+  assert.equal(getGarmentForGesture(collection, "fist", second.id), first);
   assert.equal(getGarmentForGesture(collection, "unknown"), null);
+  assert.equal(getGarmentForGesture([], "fist"), null);
 });
 
 test("confirms sustained gestures once and ignores brief classification noise", () => {

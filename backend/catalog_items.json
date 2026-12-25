@@ -10,7 +10,9 @@
     "source": "https://www.kaggle.com/datasets/paramaggarwal/fashion-product-images-small",
     "sourceId": 26960,
     "license": "MIT (as declared on the Kaggle dataset page)",
-    "sourceAuthor": "Param Aggarwal"
+    "sourceAuthor": "Param Aggarwal",
+    "subCategory": "Topwear",
+    "sourceImage": "catalog-women-26960.jpg"
   },
   {
     "id": "catalog-women-20099",
@@ -23,7 +25,9 @@
     "source": "https://www.kaggle.com/datasets/paramaggarwal/fashion-product-images-small",
     "sourceId": 20099,
     "license": "MIT (as declared on the Kaggle dataset page)",
-    "sourceAuthor": "Param Aggarwal"
+    "sourceAuthor": "Param Aggarwal",
+    "subCategory": "Topwear",
+    "sourceImage": "catalog-women-20099.jpg"
   },
   {
     "id": "catalog-women-3954",
@@ -36,7 +40,9 @@
     "source": "https://www.kaggle.com/datasets/paramaggarwal/fashion-product-images-small",
     "sourceId": 3954,
     "license": "MIT (as declared on the Kaggle dataset page)",
-    "sourceAuthor": "Param Aggarwal"
+    "sourceAuthor": "Param Aggarwal",
+    "subCategory": "Topwear",
+    "sourceImage": "catalog-women-3954.jpg"
   },
   {
     "id": "catalog-women-28690",
@@ -49,7 +55,9 @@
     "source": "https://www.kaggle.com/datasets/paramaggarwal/fashion-product-images-small",
     "sourceId": 28690,
     "license": "MIT (as declared on the Kaggle dataset page)",
-    "sourceAuthor": "Param Aggarwal"
+    "sourceAuthor": "Param Aggarwal",
+    "subCategory": "Topwear",
+    "sourceImage": "catalog-women-28690.jpg"
   },
   {
     "id": "catalog-women-45856",
@@ -62,7 +70,9 @@
     "source": "https://www.kaggle.com/datasets/paramaggarwal/fashion-product-images-small",
     "sourceId": 45856,
     "license": "MIT (as declared on the Kaggle dataset page)",
-    "sourceAuthor": "Param Aggarwal"
+    "sourceAuthor": "Param Aggarwal",
+    "subCategory": "Topwear",
+    "sourceImage": "catalog-women-45856.jpg"
   },
   {
     "id": "catalog-women-38630",
@@ -75,7 +85,9 @@
     "source": "https://www.kaggle.com/datasets/paramaggarwal/fashion-product-images-small",
     "sourceId": 38630,
     "license": "MIT (as declared on the Kaggle dataset page)",
-    "sourceAuthor": "Param Aggarwal"
+    "sourceAuthor": "Param Aggarwal",
+    "subCategory": "Topwear",
+    "sourceImage": "catalog-women-38630.jpg"
   },
   {
     "id": "catalog-women-2288",
@@ -88,7 +100,9 @@
     "source": "https://www.kaggle.com/datasets/paramaggarwal/fashion-product-images-small",
     "sourceId": 2288,
     "license": "MIT (as declared on the Kaggle dataset page)",
-    "sourceAuthor": "Param Aggarwal"
+    "sourceAuthor": "Param Aggarwal",
+    "subCategory": "Topwear",
+    "sourceImage": "catalog-women-2288.jpg"
   },
   {
     "id": "catalog-women-49653",
@@ -101,7 +115,9 @@
     "source": "https://www.kaggle.com/datasets/paramaggarwal/fashion-product-images-small",
     "sourceId": 49653,
     "license": "MIT (as declared on the Kaggle dataset page)",
-    "sourceAuthor": "Param Aggarwal"
+    "sourceAuthor": "Param Aggarwal",
+    "subCategory": "Topwear",
+    "sourceImage": "catalog-women-49653.jpg"
   },
   {
     "id": "catalog-women-58513",
@@ -114,20 +130,9 @@
     "source": "https://www.kaggle.com/datasets/paramaggarwal/fashion-product-images-small",
     "sourceId": 58513,
     "license": "MIT (as declared on the Kaggle dataset page)",
-    "sourceAuthor": "Param Aggarwal"
-  },
-  {
-    "id": "catalog-women-28456",
-    "name": "Urban Yoga Women Blue Skirt With Leggings",
-    "category": "Skirts",
-    "file": "catalog-women-28456.png",
-    "kind": "lower_body",
-    "gender": "Women",
-    "image": "/catalog/catalog-women-28456.png",
-    "source": "https://www.kaggle.com/datasets/paramaggarwal/fashion-product-images-small",
-    "sourceId": 28456,
-    "license": "MIT (as declared on the Kaggle dataset page)",
-    "sourceAuthor": "Param Aggarwal"
+    "sourceAuthor": "Param Aggarwal",
+    "subCategory": "Topwear",
+    "sourceImage": "catalog-women-58513.jpg"
   },
   {
     "id": "catalog-women-27846",
@@ -140,20 +145,9 @@
     "source": "https://www.kaggle.com/datasets/paramaggarwal/fashion-product-images-small",
     "sourceId": 27846,
     "license": "MIT (as declared on the Kaggle dataset page)",
-    "sourceAuthor": "Param Aggarwal"
-  },
-  {
-    "id": "catalog-women-26994",
-    "name": "Jealous 21 Women Black Jeans",
-    "category": "Jeans",
-    "file": "catalog-women-26994.png",
-    "kind": "lower_body",
-    "gender": "Women",
-    "image": "/catalog/catalog-women-26994.png",
-    "source": "https://www.kaggle.com/datasets/paramaggarwal/fashion-product-images-small",
-    "sourceId": 26994,
-    "license": "MIT (as declared on the Kaggle dataset page)",
-    "sourceAuthor": "Param Aggarwal"
+    "sourceAuthor": "Param Aggarwal",
+    "subCategory": "Topwear",
+    "sourceImage": "catalog-women-27846.jpg"
   },
   {
     "id": "catalog-women-54588",
@@ -166,7 +160,9 @@
     "source": "https://www.kaggle.com/datasets/paramaggarwal/fashion-product-images-small",
     "sourceId": 54588,
     "license": "MIT (as declared on the Kaggle dataset page)",
-    "sourceAuthor": "Param Aggarwal"
+    "sourceAuthor": "Param Aggarwal",
+    "subCategory": "Topwear",
+    "sourceImage": "catalog-women-54588.jpg"
   },
   {
     "id": "catalog-women-51455",
@@ -179,7 +175,9 @@
     "source": "https://www.kaggle.com/datasets/paramaggarwal/fashion-product-images-small",
     "sourceId": 51455,
     "license": "MIT (as declared on the Kaggle dataset page)",
-    "sourceAuthor": "Param Aggarwal"
+    "sourceAuthor": "Param Aggarwal",
+    "subCategory": "Topwear",
+    "sourceImage": "catalog-women-51455.jpg"
   },
   {
     "id": "catalog-women-11385",
@@ -192,7 +190,9 @@
     "source": "https://www.kaggle.com/datasets/paramaggarwal/fashion-product-images-small",
     "sourceId": 11385,
     "license": "MIT (as declared on the Kaggle dataset page)",
-    "sourceAuthor": "Param Aggarwal"
+    "sourceAuthor": "Param Aggarwal",
+    "subCategory": "Topwear",
+    "sourceImage": "catalog-women-11385.jpg"
   },
   {
     "id": "catalog-women-31782",
@@ -205,20 +205,9 @@
     "source": "https://www.kaggle.com/datasets/paramaggarwal/fashion-product-images-small",
     "sourceId": 31782,
     "license": "MIT (as declared on the Kaggle dataset page)",
-    "sourceAuthor": "Param Aggarwal"
-  },
-  {
-    "id": "catalog-women-32563",
-    "name": "ONLY Women directoire blue Trousers",
-    "category": "Trousers",
-    "file": "catalog-women-32563.png",
-    "kind": "lower_body",
-    "gender": "Women",
-    "image": "/catalog/catalog-women-32563.png",
-    "source": "https://www.kaggle.com/datasets/paramaggarwal/fashion-product-images-small",
-    "sourceId": 32563,
-    "license": "MIT (as declared on the Kaggle dataset page)",
-    "sourceAuthor": "Param Aggarwal"
+    "sourceAuthor": "Param Aggarwal",
+    "subCategory": "Topwear",
+    "sourceImage": "catalog-women-31782.jpg"
   },
   {
     "id": "catalog-women-24406",
@@ -231,7 +220,9 @@
     "source": "https://www.kaggle.com/datasets/paramaggarwal/fashion-product-images-small",
     "sourceId": 24406,
     "license": "MIT (as declared on the Kaggle dataset page)",
-    "sourceAuthor": "Param Aggarwal"
+    "sourceAuthor": "Param Aggarwal",
+    "subCategory": "Topwear",
+    "sourceImage": "catalog-women-24406.jpg"
   },
   {
     "id": "catalog-women-21174",
@@ -244,20 +235,9 @@
     "source": "https://www.kaggle.com/datasets/paramaggarwal/fashion-product-images-small",
     "sourceId": 21174,
     "license": "MIT (as declared on the Kaggle dataset page)",
-    "sourceAuthor": "Param Aggarwal"
-  },
-  {
-    "id": "catalog-women-15341",
-    "name": "Nike Women Solid Pink Shorts",
-    "category": "Shorts",
-    "file": "catalog-women-15341.png",
-    "kind": "lower_body",
-    "gender": "Women",
-    "image": "/catalog/catalog-women-15341.png",
-    "source": "https://www.kaggle.com/datasets/paramaggarwal/fashion-product-images-small",
-    "sourceId": 15341,
-    "license": "MIT (as declared on the Kaggle dataset page)",
-    "sourceAuthor": "Param Aggarwal"
+    "sourceAuthor": "Param Aggarwal",
+    "subCategory": "Topwear",
+    "sourceImage": "catalog-women-21174.jpg"
   },
   {
     "id": "catalog-women-9835",
@@ -270,20 +250,9 @@
     "source": "https://www.kaggle.com/datasets/paramaggarwal/fashion-product-images-small",
     "sourceId": 9835,
     "license": "MIT (as declared on the Kaggle dataset page)",
-    "sourceAuthor": "Param Aggarwal"
-  },
-  {
-    "id": "catalog-women-7193",
-    "name": "Jealous 21 Women Black Jegging",
-    "category": "Jeans",
-    "file": "catalog-women-7193.png",
-    "kind": "lower_body",
-    "gender": "Women",
-    "image": "/catalog/catalog-women-7193.png",
-    "source": "https://www.kaggle.com/datasets/paramaggarwal/fashion-product-images-small",
-    "sourceId": 7193,
-    "license": "MIT (as declared on the Kaggle dataset page)",
-    "sourceAuthor": "Param Aggarwal"
+    "sourceAuthor": "Param Aggarwal",
+    "subCategory": "Topwear",
+    "sourceImage": "catalog-women-9835.jpg"
   },
   {
     "id": "catalog-women-27283",
@@ -296,20 +265,9 @@
     "source": "https://www.kaggle.com/datasets/paramaggarwal/fashion-product-images-small",
     "sourceId": 27283,
     "license": "MIT (as declared on the Kaggle dataset page)",
-    "sourceAuthor": "Param Aggarwal"
-  },
-  {
-    "id": "catalog-women-12164",
-    "name": "Aurelia Women Voile Orange Dupatta",
-    "category": "Dupatta",
-    "file": "catalog-women-12164.png",
-    "kind": "upper_body",
-    "gender": "Women",
-    "image": "/catalog/catalog-women-12164.png",
-    "source": "https://www.kaggle.com/datasets/paramaggarwal/fashion-product-images-small",
-    "sourceId": 12164,
-    "license": "MIT (as declared on the Kaggle dataset page)",
-    "sourceAuthor": "Param Aggarwal"
+    "sourceAuthor": "Param Aggarwal",
+    "subCategory": "Topwear",
+    "sourceImage": "catalog-women-27283.jpg"
   },
   {
     "id": "catalog-women-3701",
@@ -322,7 +280,9 @@
     "source": "https://www.kaggle.com/datasets/paramaggarwal/fashion-product-images-small",
     "sourceId": 3701,
     "license": "MIT (as declared on the Kaggle dataset page)",
-    "sourceAuthor": "Param Aggarwal"
+    "sourceAuthor": "Param Aggarwal",
+    "subCategory": "Topwear",
+    "sourceImage": "catalog-women-3701.jpg"
   },
   {
     "id": "catalog-women-42426",
@@ -335,7 +295,9 @@
     "source": "https://www.kaggle.com/datasets/paramaggarwal/fashion-product-images-small",
     "sourceId": 42426,
     "license": "MIT (as declared on the Kaggle dataset page)",
-    "sourceAuthor": "Param Aggarwal"
+    "sourceAuthor": "Param Aggarwal",
+    "subCategory": "Topwear",
+    "sourceImage": "catalog-women-42426.jpg"
   },
   {
     "id": "catalog-women-10401",
@@ -348,20 +310,9 @@
     "source": "https://www.kaggle.com/datasets/paramaggarwal/fashion-product-images-small",
     "sourceId": 10401,
     "license": "MIT (as declared on the Kaggle dataset page)",
-    "sourceAuthor": "Param Aggarwal"
-  },
-  {
-    "id": "catalog-women-40371",
-    "name": "Tokyo Talkies Women Navy Slim Fit Jeans",
-    "category": "Jeans",
-    "file": "catalog-women-40371.png",
-    "kind": "lower_body",
-    "gender": "Women",
-    "image": "/catalog/catalog-women-40371.png",
-    "source": "https://www.kaggle.com/datasets/paramaggarwal/fashion-product-images-small",
-    "sourceId": 40371,
-    "license": "MIT (as declared on the Kaggle dataset page)",
-    "sourceAuthor": "Param Aggarwal"
+    "sourceAuthor": "Param Aggarwal",
+    "subCategory": "Topwear",
+    "sourceImage": "catalog-women-10401.jpg"
   },
   {
     "id": "catalog-women-37223",
@@ -374,7 +325,9 @@
     "source": "https://www.kaggle.com/datasets/paramaggarwal/fashion-product-images-small",
     "sourceId": 37223,
     "license": "MIT (as declared on the Kaggle dataset page)",
-    "sourceAuthor": "Param Aggarwal"
+    "sourceAuthor": "Param Aggarwal",
+    "subCategory": "Topwear",
+    "sourceImage": "catalog-women-37223.jpg"
   },
   {
     "id": "catalog-women-32597",
@@ -387,7 +340,9 @@
     "source": "https://www.kaggle.com/datasets/paramaggarwal/fashion-product-images-small",
     "sourceId": 32597,
     "license": "MIT (as declared on the Kaggle dataset page)",
-    "sourceAuthor": "Param Aggarwal"
+    "sourceAuthor": "Param Aggarwal",
+    "subCategory": "Topwear",
+    "sourceImage": "catalog-women-32597.jpg"
   },
   {
     "id": "catalog-women-57100",
@@ -400,7 +355,9 @@
     "source": "https://www.kaggle.com/datasets/paramaggarwal/fashion-product-images-small",
     "sourceId": 57100,
     "license": "MIT (as declared on the Kaggle dataset page)",
-    "sourceAuthor": "Param Aggarwal"
+    "sourceAuthor": "Param Aggarwal",
+    "subCategory": "Topwear",
+    "sourceImage": "catalog-women-57100.jpg"
   },
   {
     "id": "catalog-women-50325",
@@ -413,7 +370,9 @@
     "source": "https://www.kaggle.com/datasets/paramaggarwal/fashion-product-images-small",
     "sourceId": 50325,
     "license": "MIT (as declared on the Kaggle dataset page)",
-    "sourceAuthor": "Param Aggarwal"
+    "sourceAuthor": "Param Aggarwal",
+    "subCategory": "Topwear",
+    "sourceImage": "catalog-women-50325.jpg"
   },
   {
     "id": "catalog-women-46240",
@@ -426,7 +385,9 @@
     "source": "https://www.kaggle.com/datasets/paramaggarwal/fashion-product-images-small",
     "sourceId": 46240,
     "license": "MIT (as declared on the Kaggle dataset page)",
-    "sourceAuthor": "Param Aggarwal"
+    "sourceAuthor": "Param Aggarwal",
+    "subCategory": "Topwear",
+    "sourceImage": "catalog-women-46240.jpg"
   },
   {
     "id": "catalog-women-27277",
@@ -439,7 +400,9 @@
     "source": "https://www.kaggle.com/datasets/paramaggarwal/fashion-product-images-small",
     "sourceId": 27277,
     "license": "MIT (as declared on the Kaggle dataset page)",
-    "sourceAuthor": "Param Aggarwal"
+    "sourceAuthor": "Param Aggarwal",
+    "subCategory": "Topwear",
+    "sourceImage": "catalog-women-27277.jpg"
   },
   {
     "id": "catalog-women-6889",
@@ -452,7 +415,9 @@
     "source": "https://www.kaggle.com/datasets/paramaggarwal/fashion-product-images-small",
     "sourceId": 6889,
     "license": "MIT (as declared on the Kaggle dataset page)",
-    "sourceAuthor": "Param Aggarwal"
+    "sourceAuthor": "Param Aggarwal",
+    "subCategory": "Topwear",
+    "sourceImage": "catalog-women-6889.jpg"
   },
   {
     "id": "catalog-women-31312",
@@ -465,7 +430,9 @@
     "source": "https://www.kaggle.com/datasets/paramaggarwal/fashion-product-images-small",
     "sourceId": 31312,
     "license": "MIT (as declared on the Kaggle dataset page)",
-    "sourceAuthor": "Param Aggarwal"
+    "sourceAuthor": "Param Aggarwal",
+    "subCategory": "Topwear",
+    "sourceImage": "catalog-women-31312.jpg"
   },
   {
     "id": "catalog-women-19578",
@@ -478,7 +445,9 @@
     "source": "https://www.kaggle.com/datasets/paramaggarwal/fashion-product-images-small",
     "sourceId": 19578,
     "license": "MIT (as declared on the Kaggle dataset page)",
-    "sourceAuthor": "Param Aggarwal"
+    "sourceAuthor": "Param Aggarwal",
+    "subCategory": "Topwear",
+    "sourceImage": "catalog-women-19578.jpg"
   },
   {
     "id": "catalog-women-27879",
@@ -491,7 +460,9 @@
     "source": "https://www.kaggle.com/datasets/paramaggarwal/fashion-product-images-small",
     "sourceId": 27879,
     "license": "MIT (as declared on the Kaggle dataset page)",
-    "sourceAuthor": "Param Aggarwal"
+    "sourceAuthor": "Param Aggarwal",
+    "subCategory": "Topwear",
+    "sourceImage": "catalog-women-27879.jpg"
   },
   {
     "id": "catalog-women-13270",
@@ -504,7 +475,9 @@
     "source": "https://www.kaggle.com/datasets/paramaggarwal/fashion-product-images-small",
     "sourceId": 13270,
     "license": "MIT (as declared on the Kaggle dataset page)",
-    "sourceAuthor": "Param Aggarwal"
+    "sourceAuthor": "Param Aggarwal",
+    "subCategory": "Topwear",
+    "sourceImage": "catalog-women-13270.jpg"
   },
   {
     "id": "catalog-women-40385",
@@ -517,7 +490,9 @@
     "source": "https://www.kaggle.com/datasets/paramaggarwal/fashion-product-images-small",
     "sourceId": 40385,
     "license": "MIT (as declared on the Kaggle dataset page)",
-    "sourceAuthor": "Param Aggarwal"
+    "sourceAuthor": "Param Aggarwal",
+    "subCategory": "Topwear",
+    "sourceImage": "catalog-women-40385.jpg"
   },
   {
     "id": "catalog-women-28469",
@@ -530,7 +505,9 @@
     "source": "https://www.kaggle.com/datasets/paramaggarwal/fashion-product-images-small",
     "sourceId": 28469,
     "license": "MIT (as declared on the Kaggle dataset page)",
-    "sourceAuthor": "Param Aggarwal"
+    "sourceAuthor": "Param Aggarwal",
+    "subCategory": "Topwear",
+    "sourceImage": "catalog-women-28469.jpg"
   },
   {
     "id": "catalog-women-33213",
@@ -543,7 +520,9 @@
     "source": "https://www.kaggle.com/datasets/paramaggarwal/fashion-product-images-small",
     "sourceId": 33213,
     "license": "MIT (as declared on the Kaggle dataset page)",
-    "sourceAuthor": "Param Aggarwal"
+    "sourceAuthor": "Param Aggarwal",
+    "subCategory": "Topwear",
+    "sourceImage": "catalog-women-33213.jpg"
   },
   {
     "id": "catalog-women-39729",
@@ -556,7 +535,9 @@
     "source": "https://www.kaggle.com/datasets/paramaggarwal/fashion-product-images-small",
     "sourceId": 39729,
     "license": "MIT (as declared on the Kaggle dataset page)",
-    "sourceAuthor": "Param Aggarwal"
+    "sourceAuthor": "Param Aggarwal",
+    "subCategory": "Topwear",
+    "sourceImage": "catalog-women-39729.jpg"
   },
   {
     "id": "catalog-women-33021",
@@ -569,7 +550,9 @@
     "source": "https://www.kaggle.com/datasets/paramaggarwal/fashion-product-images-small",
     "sourceId": 33021,
     "license": "MIT (as declared on the Kaggle dataset page)",
-    "sourceAuthor": "Param Aggarwal"
+    "sourceAuthor": "Param Aggarwal",
+    "subCategory": "Topwear",
+    "sourceImage": "catalog-women-33021.jpg"
   },
   {
     "id": "catalog-women-41401",
@@ -582,7 +565,9 @@
     "source": "https://www.kaggle.com/datasets/paramaggarwal/fashion-product-images-small",
     "sourceId": 41401,
     "license": "MIT (as declared on the Kaggle dataset page)",
-    "sourceAuthor": "Param Aggarwal"
+    "sourceAuthor": "Param Aggarwal",
+    "subCategory": "Topwear",
+    "sourceImage": "catalog-women-41401.jpg"
   },
   {
     "id": "catalog-women-46278",
@@ -595,20 +580,9 @@
     "source": "https://www.kaggle.com/datasets/paramaggarwal/fashion-product-images-small",
     "sourceId": 46278,
     "license": "MIT (as declared on the Kaggle dataset page)",
-    "sourceAuthor": "Param Aggarwal"
-  },
-  {
-    "id": "catalog-women-57138",
-    "name": "Elle Women Brown Trousers",
-    "category": "Trousers",
-    "file": "catalog-women-57138.png",
-    "kind": "lower_body",
-    "gender": "Women",
-    "image": "/catalog/catalog-women-57138.png",
-    "source": "https://www.kaggle.com/datasets/paramaggarwal/fashion-product-images-small",
-    "sourceId": 57138,
-    "license": "MIT (as declared on the Kaggle dataset page)",
-    "sourceAuthor": "Param Aggarwal"
+    "sourceAuthor": "Param Aggarwal",
+    "subCategory": "Topwear",
+    "sourceImage": "catalog-women-46278.jpg"
   },
   {
     "id": "catalog-men-15970",
@@ -621,33 +595,9 @@
     "source": "https://www.kaggle.com/datasets/paramaggarwal/fashion-product-images-small",
     "sourceId": 15970,
     "license": "MIT (as declared on the Kaggle dataset page)",
-    "sourceAuthor": "Param Aggarwal"
-  },
-  {
-    "id": "catalog-men-39386",
-    "name": "Peter England Men Party Blue Jeans",
-    "category": "Jeans",
-    "file": "catalog-men-39386.png",
-    "kind": "lower_body",
-    "gender": "Men",
-    "image": "/catalog/catalog-men-39386.png",
-    "source": "https://www.kaggle.com/datasets/paramaggarwal/fashion-product-images-small",
-    "sourceId": 39386,
-    "license": "MIT (as declared on the Kaggle dataset page)",
-    "sourceAuthor": "Param Aggarwal"
-  },
-  {
-    "id": "catalog-men-21379",
-    "name": "Manchester United Men Solid Black Track Pants",
-    "category": "Track Pants",
-    "file": "catalog-men-21379.png",
-    "kind": "lower_body",
-    "gender": "Men",
-    "image": "/catalog/catalog-men-21379.png",
-    "source": "https://www.kaggle.com/datasets/paramaggarwal/fashion-product-images-small",
-    "sourceId": 21379,
-    "license": "MIT (as declared on the Kaggle dataset page)",
-    "sourceAuthor": "Param Aggarwal"
+    "sourceAuthor": "Param Aggarwal",
+    "subCategory": "Topwear",
+    "sourceImage": "catalog-men-15970.jpg"
   },
   {
     "id": "catalog-men-53759",
@@ -660,7 +610,9 @@
     "source": "https://www.kaggle.com/datasets/paramaggarwal/fashion-product-images-small",
     "sourceId": 53759,
     "license": "MIT (as declared on the Kaggle dataset page)",
-    "sourceAuthor": "Param Aggarwal"
+    "sourceAuthor": "Param Aggarwal",
+    "subCategory": "Topwear",
+    "sourceImage": "catalog-men-53759.jpg"
   },
   {
     "id": "catalog-men-1855",
@@ -673,7 +625,9 @@
     "source": "https://www.kaggle.com/datasets/paramaggarwal/fashion-product-images-small",
     "sourceId": 1855,
     "license": "MIT (as declared on the Kaggle dataset page)",
-    "sourceAuthor": "Param Aggarwal"
+    "sourceAuthor": "Param Aggarwal",
+    "subCategory": "Topwear",
+    "sourceImage": "catalog-men-1855.jpg"
   },
   {
     "id": "catalog-men-30805",
@@ -686,7 +640,9 @@
     "source": "https://www.kaggle.com/datasets/paramaggarwal/fashion-product-images-small",
     "sourceId": 30805,
     "license": "MIT (as declared on the Kaggle dataset page)",
-    "sourceAuthor": "Param Aggarwal"
+    "sourceAuthor": "Param Aggarwal",
+    "subCategory": "Topwear",
+    "sourceImage": "catalog-men-30805.jpg"
   },
   {
     "id": "catalog-men-12369",
@@ -699,7 +655,9 @@
     "source": "https://www.kaggle.com/datasets/paramaggarwal/fashion-product-images-small",
     "sourceId": 12369,
     "license": "MIT (as declared on the Kaggle dataset page)",
-    "sourceAuthor": "Param Aggarwal"
+    "sourceAuthor": "Param Aggarwal",
+    "subCategory": "Topwear",
+    "sourceImage": "catalog-men-12369.jpg"
   },
   {
     "id": "catalog-men-13089",
@@ -712,7 +670,9 @@
     "source": "https://www.kaggle.com/datasets/paramaggarwal/fashion-product-images-small",
     "sourceId": 13089,
     "license": "MIT (as declared on the Kaggle dataset page)",
-    "sourceAuthor": "Param Aggarwal"
+    "sourceAuthor": "Param Aggarwal",
+    "subCategory": "Topwear",
+    "sourceImage": "catalog-men-13089.jpg"
   },
   {
     "id": "catalog-men-7990",
@@ -725,7 +685,9 @@
     "source": "https://www.kaggle.com/datasets/paramaggarwal/fashion-product-images-small",
     "sourceId": 7990,
     "license": "MIT (as declared on the Kaggle dataset page)",
-    "sourceAuthor": "Param Aggarwal"
+    "sourceAuthor": "Param Aggarwal",
+    "subCategory": "Topwear",
+    "sourceImage": "catalog-men-7990.jpg"
   },
   {
     "id": "catalog-men-37812",
@@ -738,7 +700,9 @@
     "source": "https://www.kaggle.com/datasets/paramaggarwal/fashion-product-images-small",
     "sourceId": 37812,
     "license": "MIT (as declared on the Kaggle dataset page)",
-    "sourceAuthor": "Param Aggarwal"
+    "sourceAuthor": "Param Aggarwal",
+    "subCategory": "Topwear",
+    "sourceImage": "catalog-men-37812.jpg"
   },
   {
     "id": "catalog-men-56825",
@@ -751,7 +715,9 @@
     "source": "https://www.kaggle.com/datasets/paramaggarwal/fashion-product-images-small",
     "sourceId": 56825,
     "license": "MIT (as declared on the Kaggle dataset page)",
-    "sourceAuthor": "Param Aggarwal"
+    "sourceAuthor": "Param Aggarwal",
+    "subCategory": "Topwear",
+    "sourceImage": "catalog-men-56825.jpg"
   },
   {
     "id": "catalog-men-8580",
@@ -764,20 +730,9 @@
     "source": "https://www.kaggle.com/datasets/paramaggarwal/fashion-product-images-small",
     "sourceId": 8580,
     "license": "MIT (as declared on the Kaggle dataset page)",
-    "sourceAuthor": "Param Aggarwal"
-  },
-  {
-    "id": "catalog-men-18005",
-    "name": "Puma Men Long Logo Black Bermuda",
-    "category": "Shorts",
-    "file": "catalog-men-18005.png",
-    "kind": "lower_body",
-    "gender": "Men",
-    "image": "/catalog/catalog-men-18005.png",
-    "source": "https://www.kaggle.com/datasets/paramaggarwal/fashion-product-images-small",
-    "sourceId": 18005,
-    "license": "MIT (as declared on the Kaggle dataset page)",
-    "sourceAuthor": "Param Aggarwal"
+    "sourceAuthor": "Param Aggarwal",
+    "subCategory": "Topwear",
+    "sourceImage": "catalog-men-8580.jpg"
   },
   {
     "id": "catalog-men-9452",
@@ -790,7 +745,9 @@
     "source": "https://www.kaggle.com/datasets/paramaggarwal/fashion-product-images-small",
     "sourceId": 9452,
     "license": "MIT (as declared on the Kaggle dataset page)",
-    "sourceAuthor": "Param Aggarwal"
+    "sourceAuthor": "Param Aggarwal",
+    "subCategory": "Topwear",
+    "sourceImage": "catalog-men-9452.jpg"
   },
   {
     "id": "catalog-men-5891",
@@ -803,7 +760,9 @@
     "source": "https://www.kaggle.com/datasets/paramaggarwal/fashion-product-images-small",
     "sourceId": 5891,
     "license": "MIT (as declared on the Kaggle dataset page)",
-    "sourceAuthor": "Param Aggarwal"
+    "sourceAuthor": "Param Aggarwal",
+    "subCategory": "Topwear",
+    "sourceImage": "catalog-men-5891.jpg"
   },
   {
     "id": "catalog-men-4943",
@@ -816,7 +775,9 @@
     "source": "https://www.kaggle.com/datasets/paramaggarwal/fashion-product-images-small",
     "sourceId": 4943,
     "license": "MIT (as declared on the Kaggle dataset page)",
-    "sourceAuthor": "Param Aggarwal"
+    "sourceAuthor": "Param Aggarwal",
+    "subCategory": "Topwear",
+    "sourceImage": "catalog-men-4943.jpg"
   },
   {
     "id": "catalog-men-10866",
@@ -829,7 +790,9 @@
     "source": "https://www.kaggle.com/datasets/paramaggarwal/fashion-product-images-small",
     "sourceId": 10866,
     "license": "MIT (as declared on the Kaggle dataset page)",
-    "sourceAuthor": "Param Aggarwal"
+    "sourceAuthor": "Param Aggarwal",
+    "subCategory": "Topwear",
+    "sourceImage": "catalog-men-10866.jpg"
   },
   {
     "id": "catalog-men-15528",
@@ -842,20 +805,9 @@
     "source": "https://www.kaggle.com/datasets/paramaggarwal/fashion-product-images-small",
     "sourceId": 15528,
     "license": "MIT (as declared on the Kaggle dataset page)",
-    "sourceAuthor": "Param Aggarwal"
-  },
-  {
-    "id": "catalog-men-54924",
-    "name": "Do U Speak Green Men Blue Shorts",
-    "category": "Shorts",
-    "file": "catalog-men-54924.png",
-    "kind": "lower_body",
-    "gender": "Men",
-    "image": "/catalog/catalog-men-54924.png",
-    "source": "https://www.kaggle.com/datasets/paramaggarwal/fashion-product-images-small",
-    "sourceId": 54924,
-    "license": "MIT (as declared on the Kaggle dataset page)",
-    "sourceAuthor": "Param Aggarwal"
+    "sourceAuthor": "Param Aggarwal",
+    "subCategory": "Topwear",
+    "sourceImage": "catalog-men-15528.jpg"
   },
   {
     "id": "catalog-men-9660",
@@ -868,7 +820,9 @@
     "source": "https://www.kaggle.com/datasets/paramaggarwal/fashion-product-images-small",
     "sourceId": 9660,
     "license": "MIT (as declared on the Kaggle dataset page)",
-    "sourceAuthor": "Param Aggarwal"
+    "sourceAuthor": "Param Aggarwal",
+    "subCategory": "Topwear",
+    "sourceImage": "catalog-men-9660.jpg"
   },
   {
     "id": "catalog-men-23876",
@@ -881,7 +835,9 @@
     "source": "https://www.kaggle.com/datasets/paramaggarwal/fashion-product-images-small",
     "sourceId": 23876,
     "license": "MIT (as declared on the Kaggle dataset page)",
-    "sourceAuthor": "Param Aggarwal"
+    "sourceAuthor": "Param Aggarwal",
+    "subCategory": "Topwear",
+    "sourceImage": "catalog-men-23876.jpg"
   },
   {
     "id": "catalog-men-18237",
@@ -894,7 +850,9 @@
     "source": "https://www.kaggle.com/datasets/paramaggarwal/fashion-product-images-small",
     "sourceId": 18237,
     "license": "MIT (as declared on the Kaggle dataset page)",
-    "sourceAuthor": "Param Aggarwal"
+    "sourceAuthor": "Param Aggarwal",
+    "subCategory": "Topwear",
+    "sourceImage": "catalog-men-18237.jpg"
   },
   {
     "id": "catalog-men-13419",
@@ -907,7 +865,9 @@
     "source": "https://www.kaggle.com/datasets/paramaggarwal/fashion-product-images-small",
     "sourceId": 13419,
     "license": "MIT (as declared on the Kaggle dataset page)",
-    "sourceAuthor": "Param Aggarwal"
+    "sourceAuthor": "Param Aggarwal",
+    "subCategory": "Topwear",
+    "sourceImage": "catalog-men-13419.jpg"
   },
   {
     "id": "catalog-men-5865",
@@ -920,7 +880,9 @@
     "source": "https://www.kaggle.com/datasets/paramaggarwal/fashion-product-images-small",
     "sourceId": 5865,
     "license": "MIT (as declared on the Kaggle dataset page)",
-    "sourceAuthor": "Param Aggarwal"
+    "sourceAuthor": "Param Aggarwal",
+    "subCategory": "Topwear",
+    "sourceImage": "catalog-men-5865.jpg"
   },
   {
     "id": "catalog-men-29584",
@@ -933,7 +895,9 @@
     "source": "https://www.kaggle.com/datasets/paramaggarwal/fashion-product-images-small",
     "sourceId": 29584,
     "license": "MIT (as declared on the Kaggle dataset page)",
-    "sourceAuthor": "Param Aggarwal"
+    "sourceAuthor": "Param Aggarwal",
+    "subCategory": "Topwear",
+    "sourceImage": "catalog-men-29584.jpg"
   },
   {
     "id": "catalog-men-9694",
@@ -946,7 +910,9 @@
     "source": "https://www.kaggle.com/datasets/paramaggarwal/fashion-product-images-small",
     "sourceId": 9694,
     "license": "MIT (as declared on the Kaggle dataset page)",
-    "sourceAuthor": "Param Aggarwal"
+    "sourceAuthor": "Param Aggarwal",
+    "subCategory": "Topwear",
+    "sourceImage": "catalog-men-9694.jpg"
   },
   {
     "id": "catalog-men-15984",
@@ -959,7 +925,9 @@
     "source": "https://www.kaggle.com/datasets/paramaggarwal/fashion-product-images-small",
     "sourceId": 15984,
     "license": "MIT (as declared on the Kaggle dataset page)",
-    "sourceAuthor": "Param Aggarwal"
+    "sourceAuthor": "Param Aggarwal",
+    "subCategory": "Topwear",
+    "sourceImage": "catalog-men-15984.jpg"
   },
   {
     "id": "catalog-men-59297",
@@ -972,7 +940,9 @@
     "source": "https://www.kaggle.com/datasets/paramaggarwal/fashion-product-images-small",
     "sourceId": 59297,
     "license": "MIT (as declared on the Kaggle dataset page)",
-    "sourceAuthor": "Param Aggarwal"
+    "sourceAuthor": "Param Aggarwal",
+    "subCategory": "Topwear",
+    "sourceImage": "catalog-men-59297.jpg"
   },
   {
     "id": "catalog-men-7158",
@@ -985,7 +955,9 @@
     "source": "https://www.kaggle.com/datasets/paramaggarwal/fashion-product-images-small",
     "sourceId": 7158,
     "license": "MIT (as declared on the Kaggle dataset page)",
-    "sourceAuthor": "Param Aggarwal"
+    "sourceAuthor": "Param Aggarwal",
+    "subCategory": "Topwear",
+    "sourceImage": "catalog-men-7158.jpg"
   },
   {
     "id": "catalog-men-19547",
@@ -998,7 +970,9 @@
     "source": "https://www.kaggle.com/datasets/paramaggarwal/fashion-product-images-small",
     "sourceId": 19547,
     "license": "MIT (as declared on the Kaggle dataset page)",
-    "sourceAuthor": "Param Aggarwal"
+    "sourceAuthor": "Param Aggarwal",
+    "subCategory": "Topwear",
+    "sourceImage": "catalog-men-19547.jpg"
   },
   {
     "id": "catalog-men-7964",
@@ -1011,7 +985,9 @@
     "source": "https://www.kaggle.com/datasets/paramaggarwal/fashion-product-images-small",
     "sourceId": 7964,
     "license": "MIT (as declared on the Kaggle dataset page)",
-    "sourceAuthor": "Param Aggarwal"
+    "sourceAuthor": "Param Aggarwal",
+    "subCategory": "Topwear",
+    "sourceImage": "catalog-men-7964.jpg"
   },
   {
     "id": "catalog-men-16392",
@@ -1024,7 +1000,9 @@
     "source": "https://www.kaggle.com/datasets/paramaggarwal/fashion-product-images-small",
     "sourceId": 16392,
     "license": "MIT (as declared on the Kaggle dataset page)",
-    "sourceAuthor": "Param Aggarwal"
+    "sourceAuthor": "Param Aggarwal",
+    "subCategory": "Topwear",
+    "sourceImage": "catalog-men-16392.jpg"
   },
   {
     "id": "catalog-men-17240",
@@ -1037,7 +1015,9 @@
     "source": "https://www.kaggle.com/datasets/paramaggarwal/fashion-product-images-small",
     "sourceId": 17240,
     "license": "MIT (as declared on the Kaggle dataset page)",
-    "sourceAuthor": "Param Aggarwal"
+    "sourceAuthor": "Param Aggarwal",
+    "subCategory": "Topwear",
+    "sourceImage": "catalog-men-17240.jpg"
   },
   {
     "id": "catalog-men-6617",
@@ -1050,7 +1030,9 @@
     "source": "https://www.kaggle.com/datasets/paramaggarwal/fashion-product-images-small",
     "sourceId": 6617,
     "license": "MIT (as declared on the Kaggle dataset page)",
-    "sourceAuthor": "Param Aggarwal"
+    "sourceAuthor": "Param Aggarwal",
+    "subCategory": "Topwear",
+    "sourceImage": "catalog-men-6617.jpg"
   },
   {
     "id": "catalog-men-3365",
@@ -1063,7 +1045,9 @@
     "source": "https://www.kaggle.com/datasets/paramaggarwal/fashion-product-images-small",
     "sourceId": 3365,
     "license": "MIT (as declared on the Kaggle dataset page)",
-    "sourceAuthor": "Param Aggarwal"
+    "sourceAuthor": "Param Aggarwal",
+    "subCategory": "Topwear",
+    "sourceImage": "catalog-men-3365.jpg"
   },
   {
     "id": "catalog-men-10065",
@@ -1076,7 +1060,9 @@
     "source": "https://www.kaggle.com/datasets/paramaggarwal/fashion-product-images-small",
     "sourceId": 10065,
     "license": "MIT (as declared on the Kaggle dataset page)",
-    "sourceAuthor": "Param Aggarwal"
+    "sourceAuthor": "Param Aggarwal",
+    "subCategory": "Topwear",
+    "sourceImage": "catalog-men-10065.jpg"
   },
   {
     "id": "catalog-men-5092",
@@ -1089,7 +1075,9 @@
     "source": "https://www.kaggle.com/datasets/paramaggarwal/fashion-product-images-small",
     "sourceId": 5092,
     "license": "MIT (as declared on the Kaggle dataset page)",
-    "sourceAuthor": "Param Aggarwal"
+    "sourceAuthor": "Param Aggarwal",
+    "subCategory": "Topwear",
+    "sourceImage": "catalog-men-5092.jpg"
   },
   {
     "id": "catalog-men-10859",
@@ -1102,20 +1090,9 @@
     "source": "https://www.kaggle.com/datasets/paramaggarwal/fashion-product-images-small",
     "sourceId": 10859,
     "license": "MIT (as declared on the Kaggle dataset page)",
-    "sourceAuthor": "Param Aggarwal"
-  },
-  {
-    "id": "catalog-men-10257",
-    "name": "John Miller Men Solid Type Black Trousers",
-    "category": "Trousers",
-    "file": "catalog-men-10257.png",
-    "kind": "lower_body",
-    "gender": "Men",
-    "image": "/catalog/catalog-men-10257.png",
-    "source": "https://www.kaggle.com/datasets/paramaggarwal/fashion-product-images-small",
-    "sourceId": 10257,
-    "license": "MIT (as declared on the Kaggle dataset page)",
-    "sourceAuthor": "Param Aggarwal"
+    "sourceAuthor": "Param Aggarwal",
+    "subCategory": "Topwear",
+    "sourceImage": "catalog-men-10859.jpg"
   },
   {
     "id": "catalog-men-24062",
@@ -1128,7 +1105,9 @@
     "source": "https://www.kaggle.com/datasets/paramaggarwal/fashion-product-images-small",
     "sourceId": 24062,
     "license": "MIT (as declared on the Kaggle dataset page)",
-    "sourceAuthor": "Param Aggarwal"
+    "sourceAuthor": "Param Aggarwal",
+    "subCategory": "Topwear",
+    "sourceImage": "catalog-men-24062.jpg"
   },
   {
     "id": "catalog-men-22395",
@@ -1141,7 +1120,9 @@
     "source": "https://www.kaggle.com/datasets/paramaggarwal/fashion-product-images-small",
     "sourceId": 22395,
     "license": "MIT (as declared on the Kaggle dataset page)",
-    "sourceAuthor": "Param Aggarwal"
+    "sourceAuthor": "Param Aggarwal",
+    "subCategory": "Topwear",
+    "sourceImage": "catalog-men-22395.jpg"
   },
   {
     "id": "catalog-men-12500",
@@ -1154,7 +1135,9 @@
     "source": "https://www.kaggle.com/datasets/paramaggarwal/fashion-product-images-small",
     "sourceId": 12500,
     "license": "MIT (as declared on the Kaggle dataset page)",
-    "sourceAuthor": "Param Aggarwal"
+    "sourceAuthor": "Param Aggarwal",
+    "subCategory": "Topwear",
+    "sourceImage": "catalog-men-12500.jpg"
   },
   {
     "id": "catalog-men-30650",
@@ -1167,7 +1150,9 @@
     "source": "https://www.kaggle.com/datasets/paramaggarwal/fashion-product-images-small",
     "sourceId": 30650,
     "license": "MIT (as declared on the Kaggle dataset page)",
-    "sourceAuthor": "Param Aggarwal"
+    "sourceAuthor": "Param Aggarwal",
+    "subCategory": "Topwear",
+    "sourceImage": "catalog-men-30650.jpg"
   },
   {
     "id": "catalog-men-14293",
@@ -1180,7 +1165,9 @@
     "source": "https://www.kaggle.com/datasets/paramaggarwal/fashion-product-images-small",
     "sourceId": 14293,
     "license": "MIT (as declared on the Kaggle dataset page)",
-    "sourceAuthor": "Param Aggarwal"
+    "sourceAuthor": "Param Aggarwal",
+    "subCategory": "Topwear",
+    "sourceImage": "catalog-men-14293.jpg"
   },
   {
     "id": "catalog-men-6041",
@@ -1193,7 +1180,9 @@
     "source": "https://www.kaggle.com/datasets/paramaggarwal/fashion-product-images-small",
     "sourceId": 6041,
     "license": "MIT (as declared on the Kaggle dataset page)",
-    "sourceAuthor": "Param Aggarwal"
+    "sourceAuthor": "Param Aggarwal",
+    "subCategory": "Topwear",
+    "sourceImage": "catalog-men-6041.jpg"
   },
   {
     "id": "catalog-men-3533",
@@ -1206,19 +1195,8 @@
     "source": "https://www.kaggle.com/datasets/paramaggarwal/fashion-product-images-small",
     "sourceId": 3533,
     "license": "MIT (as declared on the Kaggle dataset page)",
-    "sourceAuthor": "Param Aggarwal"
-  },
-  {
-    "id": "catalog-men-17624",
-    "name": "ADIDAS Men Solid Navy Blue Track Pant",
-    "category": "Track Pants",
-    "file": "catalog-men-17624.png",
-    "kind": "lower_body",
-    "gender": "Men",
-    "image": "/catalog/catalog-men-17624.png",
-    "source": "https://www.kaggle.com/datasets/paramaggarwal/fashion-product-images-small",
-    "sourceId": 17624,
-    "license": "MIT (as declared on the Kaggle dataset page)",
-    "sourceAuthor": "Param Aggarwal"
+    "sourceAuthor": "Param Aggarwal",
+    "subCategory": "Topwear",
+    "sourceImage": "catalog-men-3533.jpg"
   }
 ]

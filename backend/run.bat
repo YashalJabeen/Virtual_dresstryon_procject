@@ -30,8 +30,5 @@ uv pip install --python ".venv\Scripts\python.exe" -r requirements.txt
 if errorlevel 1 exit /b 1
 
 :start_server
-".venv\Scripts\python.exe" make_dresses.py
-if errorlevel 1 exit /b 1
-
 echo Starting the API at http://localhost:8000
 ".venv\Scripts\python.exe" -m uvicorn main:app --reload --port 8000

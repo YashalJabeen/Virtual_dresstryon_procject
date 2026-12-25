@@ -1,6 +1,6 @@
 # Mode Mirror — Virtual Dress Try-On
 
-Mode Mirror is a React fitting-room interface backed by a FastAPI dress catalog and try-on API. The camera preview uses MediaPipe Pose and Hand Landmarker in the browser: pose landmarks position the selected garment, a closed fist selects the next look, and an open palm selects the previous look. Camera frames stay in the browser; a captured or uploaded photo is sent to the backend only when you request a try-on.
+Mode Mirror is a React fitting-room interface backed by a FastAPI upper-body catalog and try-on API. The camera preview uses MediaPipe Pose and Hand Landmarker in the browser: pose landmarks position the selected garment, an open palm selects the first upper-body look, and a closed fist selects the next one. Camera frames stay in the browser; a captured or uploaded photo is sent to the backend only when you request a try-on.
 
 ## Run on Windows
 
@@ -11,7 +11,7 @@ Mode Mirror is a React fitting-room interface backed by a FastAPI dress catalog 
    .\run.bat
    ```
 
-   The first run creates a virtual environment, installs `requirements.txt`, generates the demo dress images, and starts the API on `http://localhost:8000`. Check `http://localhost:8000/api/health` to confirm it is ready.
+   The first run creates a virtual environment, installs `requirements.txt`, and starts the API on `http://localhost:8000`. Check `http://localhost:8000/api/health` to confirm it is ready.
 
 2. Start the frontend in another terminal:
 
@@ -42,19 +42,20 @@ py -3.11 -m venv .venv-training
 
 By default, training samples up to 2,048 paired images and evaluates on the full supplied test split. The model and IoU/Dice/pixel-accuracy report are saved under `backend/models/`; extracted images are kept under `backend/data/`. Both paths are ignored by Git.
 
-## Catalog for women and men
+## Upper-body catalog for women and men
 
-Import a balanced subset of apparel product images from [Fashion Product Images (Small)](https://www.kaggle.com/datasets/paramaggarwal/fashion-product-images-small), which includes gender and product-category metadata. Its Kaggle page declares the dataset MIT-licensed. The importer records the source, author, and license in the catalog manifest:
+Import a balanced subset of upper-body apparel from [Fashion Product Images (Small)](https://www.kaggle.com/datasets/paramaggarwal/fashion-product-images-small). Only Topwear rows are eligible; one-piece dresses and accessories are excluded. Its Kaggle page declares the dataset MIT-licensed. The importer records source, author, license, and Topwear metadata:
 
 ```powershell
 cd backend
-.\.venv\Scripts\python import_catalog.py --per-gender 47
+.\.venv-training\Scripts\python -m pip install -r requirements-training.txt
+.\.venv-training\Scripts\python import_catalog.py --per-gender 47
 ```
 
-This adds up to 47 men’s and 47 women’s product items alongside the six demo pieces (100 total). Product images are small catalog thumbnails; the source dataset is for the catalog and is separate from the training/test ZIPs. The current imported catalog uses transparent PNG cutouts with only the product apparel visible; original JPEGs are retained alongside them. Use the collection filters to show all, women’s, or men’s pieces. The API rejects a generated manifest that would exceed 100 items.
+The catalog contains upper-body pieces only and is capped at 100 items. The importer creates transparent clothing-only PNGs in a consistent 300 × 400 canvas; aspect-preserving interpolation smooths display but cannot restore detail absent from the small source thumbnails. Original JPEGs are retained in `backend/catalog_sources/` and are not served to the website. Use the collection filters to show all, women’s, or men’s pieces. An open palm selects the first visible upper-body piece; a fist selects the next one.
 
-Run the importer before starting the backend, or restart the backend after importing so it reloads the generated catalog.
+Run the importer before starting the backend, or restart the backend after importing so it reloads the generated catalog. The provided Train/Test ZIPs remain separate model-training inputs and are not used as storefront products.
 
-## Dress catalog
+## Catalog assets
 
-Add transparent PNG garments under `backend/static/dresses/`, then add their metadata to `BASE_CATALOG` in `backend/main.py`. The API serves the catalog at `/api/dresses`; uploaded and captured try-on results are written under `backend/static/results/`.
+The website serves only transparent upper-body product cutouts from `backend/catalog_assets/` through `/catalog/`. Source photographs are outside the web-served directory. Uploaded and captured try-on results are written under `backend/static/results/`.

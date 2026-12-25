@@ -47,6 +47,7 @@ export default function App() {
   const stream = useRef(null);
   const gestureDressesRef = useRef(dresses);
   const visibleDressesRef = useRef(dresses);
+  const selectedDressRef = useRef(null);
   const gestureState = useRef(createGestureState());
   const gestureTimer = useRef(null);
 
@@ -172,14 +173,16 @@ export default function App() {
     : genderMatched.filter((dress) => dress.category === filter);
   gestureDressesRef.current = genderMatched;
   visibleDressesRef.current = shown;
+  selectedDressRef.current = selected?.id ?? null;
 
   function selectByGesture(gesture) {
-    const target = getGarmentForGesture(gestureDressesRef.current, gesture);
+    const target = getGarmentForGesture(gestureDressesRef.current, gesture, selectedDressRef.current);
     if (!target) return;
     if (!visibleDressesRef.current.some((dress) => dress.id === target.id)) setFilter("All pieces");
+    selectedDressRef.current = target.id;
     setSelected((current) => current?.id === target.id ? current : target);
     setResult(null);
-    setGestureMessage(gesture === "open" ? "Open palm · upper look" : "Closed fist · lower look");
+    setGestureMessage(gesture === "open" ? "Open palm · first upper-body look" : "Closed fist · next upper-body look");
     if (gestureTimer.current) window.clearTimeout(gestureTimer.current);
     gestureTimer.current = window.setTimeout(() => setGestureMessage(""), 1500);
   }
@@ -325,7 +328,7 @@ export default function App() {
                     <>
                       <video ref={video} className="camera-feed" autoPlay playsInline muted />
                       {selected && overlayStyle && <img className="garment-overlay" style={overlayStyle} src={selected.image} alt="" />}
-                      <span className="stage-hint">{gestureMessage || (trackingStatus === "loading" ? "Loading body and hand tracking…" : trackingStatus === "error" ? "Tracking unavailable. Check your internet connection and restart the camera." : trackingStatus === "tracking" ? "Open palm: upper look · closed fist: lower look" : "Open palm: upper look · closed fist: lower look")}</span>
+                      <span className="stage-hint">{gestureMessage || (trackingStatus === "loading" ? "Loading body and hand tracking…" : trackingStatus === "error" ? "Tracking unavailable. Check your internet connection and restart the camera." : "Open palm: first upper-body look · closed fist: next upper-body look")}</span>
                     </>
                   ) : preview ? (
                     <div className="photo-preview">
@@ -364,7 +367,7 @@ export default function App() {
               <div className="how-strip" id="how-it-works">
                 <div className="how-heading"><span className="eyebrow">HOW IT WORKS</span><span>Three little steps.</span></div>
                 <div className="how-step"><span>01</span><div><strong>Step in</strong><small>Camera or photo</small></div></div>
-                <div className="how-step"><span>02</span><div><strong>Pick a look</strong><small>Open palm: upper · fist: lower</small></div></div>
+                <div className="how-step"><span>02</span><div><strong>Pick a look</strong><small>Open palm: first top · fist: next top</small></div></div>
                 <div className="how-step"><span>03</span><div><strong>Make it yours</strong><small>Capture & save</small></div></div>
               </div>
             </div>

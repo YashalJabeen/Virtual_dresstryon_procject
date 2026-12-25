@@ -1,5 +1,6 @@
 import argparse
 import json
+import os
 import urllib.parse
 import urllib.request
 from io import BytesIO
@@ -7,15 +8,17 @@ from pathlib import Path
 
 from PIL import Image
 
+from catalog_cutouts import CatalogCutoutGenerator
+
 
 BASE = Path(__file__).parent
 ASSET_DIR = BASE / "catalog_assets"
+SOURCE_DIR = BASE / "catalog_sources"
 MANIFEST_PATH = BASE / "catalog_items.json"
 DATASET = "ashraq/fashion-product-images-small"
 DATASET_URL = "https://www.kaggle.com/datasets/paramaggarwal/fashion-product-images-small"
 MAX_CATALOG_ITEMS = 100
-BASE_CATALOG_SIZE = 6
-MAX_IMPORTED_ITEMS = MAX_CATALOG_ITEMS - BASE_CATALOG_SIZE
+MAX_IMPORTED_ITEMS = MAX_CATALOG_ITEMS
 PAGE_SIZE = 100
 
 
@@ -42,6 +45,19 @@ def fetch_gender_rows(offset):
     return [record["row"] for record in response.get("rows", [])]
 
 
+def is_upper_body_row(row):
+    image = row.get("image")
+    return (
+        row.get("gender") in {"Men", "Women"}
+        and row.get("masterCategory") == "Apparel"
+        and row.get("subCategory") == "Topwear"
+        and isinstance(row.get("articleType"), str)
+        and row["articleType"] not in {"Dresses", "Dupatta"}
+        and isinstance(image, dict)
+        and bool(image.get("src"))
+    )
+
+
 def import_catalog(per_gender):
     remaining = min(per_gender * 2, MAX_IMPORTED_ITEMS)
     per_gender = min(per_gender, remaining // 2)
@@ -55,27 +71,27 @@ def import_catalog(per_gender):
         for row in rows:
             gender = row.get("gender")
             if (
-                gender in selected
+                is_upper_body_row(row)
                 and len(selected[gender]) < per_gender
-                and row.get("masterCategory") == "Apparel"
-                and row.get("subCategory") in {"Topwear", "Bottomwear"}
-                and row.get("image", {}).get("src")
             ):
                 selected[gender].append(row)
         offset += len(rows)
 
     if any(len(rows) < per_gender for rows in selected.values()):
         raise RuntimeError(
-            "The public dataset did not return enough Men/Women apparel rows "
+            "The public dataset did not return enough Men/Women upper-body rows "
             f"(Men={len(selected['Men'])}, Women={len(selected['Women'])}, needed={per_gender} each)."
         )
 
     ASSET_DIR.mkdir(parents=True, exist_ok=True)
+    SOURCE_DIR.mkdir(parents=True, exist_ok=True)
+    cutout_generator = CatalogCutoutGenerator()
     items = []
     for gender in ("Women", "Men"):
         for row in selected[gender]:
             item_id = f"catalog-{gender.lower()}-{row['id']}"
-            filename = f"{item_id}.jpg"
+            filename = f"{item_id}.png"
+            source_filename = f"{item_id}.jpg"
             request = urllib.request.Request(
                 row["image"]["src"],
                 headers={"User-Agent": "ModeMirror-local-prototype/1.0 (catalog import)"},
@@ -86,18 +102,22 @@ def import_catalog(per_gender):
                 raise ValueError(f"Dataset image {row['id']} exceeded the 5 MB limit.")
             with Image.open(BytesIO(image_bytes)) as image:
                 image.verify()
-            (ASSET_DIR / filename).write_bytes(image_bytes)
+            with Image.open(BytesIO(image_bytes)) as image:
+                cutout = cutout_generator.create(image, row["articleType"])
+            (SOURCE_DIR / source_filename).write_bytes(image_bytes)
+            cutout.save(ASSET_DIR / filename, optimize=True)
 
-            subcategory = row["subCategory"]
             items.append(
                 {
                     "id": item_id,
                     "name": row["productDisplayName"],
                     "category": row["articleType"],
                     "file": filename,
-                    "kind": "upper_body" if subcategory == "Topwear" else "lower_body",
+                    "kind": "upper_body",
+                    "subCategory": "Topwear",
                     "gender": gender,
                     "image": f"/catalog/{filename}",
+                    "sourceImage": source_filename,
                     "source": DATASET_URL,
                     "sourceId": row["id"],
                     "license": "MIT (as declared on the Kaggle dataset page)",
@@ -105,15 +125,17 @@ def import_catalog(per_gender):
                 }
             )
 
-    if BASE_CATALOG_SIZE + len(items) > MAX_CATALOG_ITEMS:
+    if len(items) > MAX_CATALOG_ITEMS:
         raise ValueError("Imported catalog would exceed the 100-item limit.")
-    MANIFEST_PATH.write_text(json.dumps(items, indent=2), encoding="utf-8")
+    temporary_manifest = MANIFEST_PATH.with_suffix(".json.tmp")
+    temporary_manifest.write_text(json.dumps(items, indent=2), encoding="utf-8")
+    os.replace(temporary_manifest, MANIFEST_PATH)
     return len(items)
 
 
 def main():
     parser = argparse.ArgumentParser(
-        description="Import a balanced Men/Women apparel catalog from Fashion Product Images (Small)."
+        description="Import a balanced, cutout upper-body Men/Women catalog from Fashion Product Images (Small)."
     )
     parser.add_argument("--per-gender", type=int, default=47)
     args = parser.parse_args()
@@ -122,8 +144,7 @@ def main():
     count = import_catalog(args.per_gender)
     print(
         f"Imported {count} product images ({count // 2} per gender). "
-        f"Total catalog size including {BASE_CATALOG_SIZE} demo items: "
-        f"{BASE_CATALOG_SIZE + count}/{MAX_CATALOG_ITEMS}."
+        f"Total upper-body catalog size: {count}/{MAX_CATALOG_ITEMS}."
     )
 
 

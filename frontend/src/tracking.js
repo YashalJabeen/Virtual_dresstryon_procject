@@ -61,9 +61,14 @@ export function classifyHandGesture(hand) {
   return null;
 }
 
-export function getGarmentForGesture(collection, gesture) {
-  const kind = gesture === "open" ? "upper_body" : gesture === "fist" ? "lower_body" : null;
-  return kind ? collection.find((garment) => garment.kind === kind) ?? null : null;
+export function getGarmentForGesture(collection, gesture, selectedId = null) {
+  const upperBody = collection.filter((garment) => garment.kind === "upper_body");
+  if (!upperBody.length) return null;
+  if (gesture === "open") return upperBody[0];
+  if (gesture !== "fist") return null;
+
+  const selectedIndex = upperBody.findIndex((garment) => garment.id === selectedId);
+  return upperBody[(selectedIndex + 1) % upperBody.length];
 }
 
 export function createGestureState() {
