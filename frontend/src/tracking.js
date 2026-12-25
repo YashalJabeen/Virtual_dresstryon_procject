@@ -39,10 +39,7 @@ export function getGarmentPosition(landmarks, videoElement, stageElement) {
 
 export function isOpenPalm(hand) {
   const extensions = getFingerExtensions(hand);
-  const thumbExtension = getThumbExtension(hand);
-  return extensions.length === 4
-    && (!Number.isFinite(hand?.[0]?.x) || thumbExtension > 0.1)
-    && extensions.every((extension) => extension > 0.15);
+  return extensions.length === 4 && extensions.every((extension) => extension > 0.05);
 }
 
 export function isClosedFist(hand) {
@@ -112,7 +109,9 @@ export function updateGestureState(state, gesture, timestamp) {
     state.candidateFrames += 1;
   }
 
-  if (state.candidateFrames < 4 || timestamp - state.candidateSince < 250) return null;
+  const requiredFrames = gesture === "open" ? 2 : 4;
+  const requiredDuration = gesture === "open" ? 100 : 250;
+  if (state.candidateFrames < requiredFrames || timestamp - state.candidateSince < requiredDuration) return null;
 
   state.active = gesture;
   state.candidate = null;
