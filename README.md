@@ -51,7 +51,7 @@ cd backend
 .\.venv\Scripts\python import_catalog.py --per-gender 47
 ```
 
-This adds up to 47 men’s and 47 women’s product items alongside the six demo pieces (100 total). Product images are small catalog thumbnails; the source dataset is for the catalog and is separate from the training/test ZIPs. Use the collection filters to show all, women’s, or men’s pieces. The API rejects a generated manifest that would exceed 100 items.
+This adds up to 47 men’s and 47 women’s product items alongside the six demo pieces (100 total). Product images are small catalog thumbnails; the source dataset is for the catalog and is separate from the training/test ZIPs. The current imported catalog uses transparent PNG cutouts with only the product apparel visible; original JPEGs are retained alongside them. Use the collection filters to show all, women’s, or men’s pieces. The API rejects a generated manifest that would exceed 100 items.
 
 Run the importer before starting the backend, or restart the backend after importing so it reloads the generated catalog.
 

@@ -1,6 +1,14 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { getGarmentPosition, isClosedFist, isOpenPalm } from "./tracking.js";
+import {
+  classifyHandGesture,
+  createGestureState,
+  getGarmentForGesture,
+  getGarmentPosition,
+  isClosedFist,
+  isOpenPalm,
+  updateGestureState,
+} from "./tracking.js";
 
 test("positions a garment between visible shoulders and hips in a mirrored camera frame", () => {
   const landmarks = Array.from({ length: 25 }, () => ({ x: 0.5, y: 0.5, visibility: 1 }));
@@ -60,6 +68,9 @@ test("recognizes an open palm from extended fingers", () => {
 test("recognizes an open palm when the fingers point sideways", () => {
   const hand = Array.from({ length: 21 }, () => ({ x: 0.5, y: 0.5 }));
   hand[9] = { x: 0.7, y: 0.5 };
+  hand[2] = { x: 0.65, y: 0.5 };
+  hand[4] = { x: 0.4, y: 0.3 };
+  hand[5] = { x: 0.7, y: 0.5 };
   for (const joint of [6, 10, 14, 18]) hand[joint] = { x: 0.74, y: 0.5 };
   for (const tip of [8, 12, 16]) hand[tip] = { x: 0.84, y: 0.5 };
   hand[20] = { x: 0.7, y: 0.5 };
@@ -68,15 +79,71 @@ test("recognizes an open palm when the fingers point sideways", () => {
   hand[8] = { x: 0.7, y: 0.5 };
   hand[12] = { x: 0.7, y: 0.5 };
   assert.equal(isOpenPalm(hand), false);
+
+  for (const tip of [8, 12, 16]) hand[tip] = { x: 0.84, y: 0.5 };
+  hand[4] = { x: 0.65, y: 0.5 };
+  assert.equal(isOpenPalm(hand), false);
 });
 
 test("recognizes a fist when the fingers curl sideways", () => {
   const hand = Array.from({ length: 21 }, () => ({ x: 0.5, y: 0.5 }));
   hand[9] = { x: 0.7, y: 0.5 };
+  hand[2] = { x: 0.65, y: 0.5 };
+  hand[4] = { x: 0.65, y: 0.5 };
+  hand[5] = { x: 0.7, y: 0.5 };
   for (const joint of [6, 10, 14, 18]) hand[joint] = { x: 0.74, y: 0.5 };
   for (const tip of [8, 12, 16, 20]) hand[tip] = { x: 0.7, y: 0.5 };
 
   assert.equal(isClosedFist(hand), true);
   for (const tip of [8, 12, 16]) hand[tip] = { x: 0.84, y: 0.5 };
   assert.equal(isClosedFist(hand), false);
+
+  for (const tip of [8, 12, 16, 20]) hand[tip] = { x: 0.7, y: 0.5 };
+  hand[4] = { x: 0.4, y: 0.3 };
+  assert.equal(isClosedFist(hand), false);
+});
+
+test("rejects ambiguous or incomplete hand poses", () => {
+  const hand = Array.from({ length: 21 }, () => ({ x: 0.5, y: 0.5 }));
+  hand[9] = { x: 0.7, y: 0.5 };
+  for (const joint of [6, 10, 14, 18]) hand[joint] = { x: 0.74, y: 0.5 };
+  hand[8] = { x: 0.84, y: 0.5 };
+  hand[12] = { x: 0.84, y: 0.5 };
+
+  assert.equal(classifyHandGesture(hand), null);
+  hand[20] = undefined;
+  assert.equal(classifyHandGesture(hand), null);
+});
+
+test("maps open palms to upper garments and fists to lower garments", () => {
+  const upper = { id: "top", kind: "upper_body" };
+  const lower = { id: "pants", kind: "lower_body" };
+  const collection = [lower, upper];
+
+  assert.equal(getGarmentForGesture(collection, "open"), upper);
+  assert.equal(getGarmentForGesture(collection, "fist"), lower);
+  assert.equal(getGarmentForGesture(collection, "unknown"), null);
+});
+
+test("confirms sustained gestures once and ignores brief classification noise", () => {
+  const state = createGestureState();
+  assert.equal(updateGestureState(state, "open", 0), null);
+  assert.equal(updateGestureState(state, null, 100), null);
+  assert.equal(updateGestureState(state, "fist", 200), null);
+  assert.equal(updateGestureState(state, "fist", 300), null);
+  assert.equal(updateGestureState(state, "fist", 400), null);
+  assert.equal(updateGestureState(state, "fist", 500), "fist");
+  assert.equal(updateGestureState(state, "fist", 600), null);
+  assert.equal(updateGestureState(state, "fist", 700), null);
+});
+
+test("requires a short neutral pose before accepting the same gesture again", () => {
+  const state = createGestureState();
+  for (const timestamp of [0, 100, 200]) assert.equal(updateGestureState(state, "open", timestamp), null);
+  assert.equal(updateGestureState(state, "open", 300), "open");
+  assert.equal(updateGestureState(state, null, 400), null);
+  assert.equal(updateGestureState(state, null, 500), null);
+  assert.equal(updateGestureState(state, null, 700), null);
+  for (const timestamp of [800, 900, 1000]) assert.equal(updateGestureState(state, "open", timestamp), null);
+  assert.equal(updateGestureState(state, "open", 1100), "open");
 });
